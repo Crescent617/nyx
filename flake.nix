@@ -41,12 +41,7 @@
         starsheep = starsheep.packages.${final.stdenv.hostPlatform.system}.default;
         # workaround: rustc 1.95.0/LLVM 21.1.8 segfaults in ThinLTOBitcodeWriterPass
         # when compiling notify-rust; codegen-units=1 disables thin local LTO.
-        yomi-app = yomi.packages.${final.stdenv.hostPlatform.system}.yomi-gui.overrideAttrs (old: {
-          RUSTFLAGS = "${old.RUSTFLAGS or ""} -C codegen-units=1";
-          env = (old.env or { }) // {
-            RUST_MIN_STACK = "33554432";
-          };
-        });
+        yomi-app = yomi.packages.${final.stdenv.hostPlatform.system}.yomi-gui;
       };
 
       mkModule = module: {

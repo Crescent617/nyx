@@ -11,6 +11,8 @@ in
     users.users."${cfg.userName}" = {
       extraGroups = [ "input" "video" "docker" ];
       shell = pkgs.zsh;
+      # Keep user systemd services (e.g. yomi-daemon) running without login
+      linger = lib.mkDefault true;
     };
 
     # Home Manager configuration

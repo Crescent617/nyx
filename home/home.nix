@@ -90,6 +90,7 @@ in
     # Document & Content Tools
     zk # A CLI for Zettelkasten note taking
     glow # Render markdown on the CLI, with pizzazz!
+    pandoc # Universal document converter (fetch skill 依赖)
     chafa # Image-to-text converter supporting ANSI, ASCII and HTML
     imagemagick
 
@@ -146,6 +147,24 @@ in
     "$HOME/go/bin"
     "$HOME/.cargo/bin"
   ];
+
+  systemd.user.services.yomi-daemon = {
+    Unit = {
+      Description = "Yomi daemon";
+      After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.yomi-app}/bin/yomi daemon start";
+      Restart = "on-failure";
+      RestartSec = 3;
+      # Full NixOS PATH: user session paths + wrappers + all nix profiles + system
+      Environment = [
+        "PATH=%h/.local/bin:%h/my-busybox/bin:%h/go/bin:%h/.cargo/bin:/run/wrappers/bin:%h/.nix-profile/bin:/nix/profile/bin:%h/.local/state/nix/profile/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
+      ];
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
 
   programs = {
     zsh = {
